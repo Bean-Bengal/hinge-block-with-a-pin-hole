@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hinge Block with a Pin Hole</title>
+<title>Cube Lantern</title>
 <style>body{margin:0;background:#f3efe8;font-family:sans-serif}</style>
 </head><body>
 <script data-bean-store>(function(){if(typeof location!=='undefined'&&location&&location.protocol==='about:'&&typeof document!=='undefined'&&document.addEventListener){document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target==='_blank')return;e.preventDefault();try{location.hash=a.getAttribute('href')}catch(x){}},true)}if(typeof window==='undefined')return;try{window.localStorage.getItem('x');return}catch(e){}var d=Object.assign({},window.__BEAN_SAVED||{});function post(){try{parent.postMessage({type:'bean-store',data:d},'*')}catch(e){}}var ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v);post()},removeItem:function(k){delete d[k];post()},clear:function(){d={};post()},key:function(i){return Object.keys(d)[i]||null}};Object.defineProperty(ls,'length',{get:function(){return Object.keys(d).length}});try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true})}catch(e){}})();</script>
@@ -179,26 +179,32 @@
 </script>
 <script>
 Kit.voxel({
-  title: 'Hinge Block with a Pin Hole', by: 'Bean',
-  note: 'A base, two cheek blocks and a pin hole through the middle, to hook the spring steel onto.',
-  palette: { g: '#8a8f96', d: '#5f646b', l: '#b9bec5', p: '#d9a05b' },
+  title: 'Cube Lantern', by: 'Bean',
+  note: 'A square lantern with thin glowing walls, four corner posts, front and back windows, a pitched roof and a hanging ring. Hollow middle for a tea light.',
+  palette: { d: '#4a443e', p: '#8a5a3a', w: '#f2e2b0', r: '#b84a3a', l: '#d9705c', g: '#d9a05b' },
   mm: 2, spin: true, yaw: 0.6, pitch: 0.5,
   build(m) {
-    // base plate: x -10..9, z -6..5, 3 cubes thick
-    m.box(-10, 0, -6, 20, 3, 12, 'd');
-    // two cheeks, 5 cubes thick each, gap of 6 between
-    m.box(-8, 3, -6, 5, 14, 12, 'g');
-    m.box(3, 3, -6, 5, 14, 12, 'g');
-    // light top edges
-    m.box(-8, 16, -6, 5, 1, 12, 'l');
-    m.box(3, 16, -6, 5, 1, 12, 'l');
-    // pin hole along x, centre height y=10, z=0
-    m.carve.box(-9, 9, -1, 18, 3, 3);
-    // round off the hole corners a little
-    m.carve.box(-9, 8, 0, 18, 1, 1);
-    m.carve.box(-9, 12, 0, 18, 1, 1);
-    // pin: thin, in the hole, sticking out right
-    m.box(-3, 10, 0, 16, 1, 1, 'p');
+    m.box(-7, 0, -7, 14, 2, 14, 'd');
+    m.carve.box(-4, 1, -4, 8, 1, 8);
+    m.box(-4, 0, -4, 8, 1, 8, 'd');
+    m.box(-6, 2, -6, 12, 12, 12, 'w', true);
+    const c = [-6, 4];
+    for (const x of c) for (const z of c) m.box(x, 2, z, 2, 12, 2, 'p');
+    // windows front and back, between the posts
+    m.carve.box(-3, 5, -6, 6, 7, 1);
+    m.carve.box(-3, 5, 5, 6, 7, 1);
+    m.box(-7, 14, -7, 14, 1, 14, 'd');
+    m.box(-7, 15, -7, 14, 1, 14, 'r');
+    m.box(-7, 16, -6, 14, 1, 12, 'r');
+    m.box(-7, 17, -5, 14, 1, 10, 'r');
+    m.box(-7, 18, -4, 14, 1, 8, 'r');
+    m.box(-7, 19, -3, 14, 1, 6, 'r');
+    m.box(-7, 20, -2, 14, 1, 4, 'l');
+    m.box(-7, 21, -1, 14, 1, 2, 'l');
+    m.box(-3, 22, -1, 6, 2, 2, 'g');
+    m.box(-3, 24, -1, 2, 3, 2, 'g');
+    m.box(1, 24, -1, 2, 3, 2, 'g');
+    m.box(-3, 27, -1, 6, 2, 2, 'g');
   }
 });
 </script>
